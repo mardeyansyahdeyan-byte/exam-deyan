@@ -1,0 +1,60 @@
+<html>
+<script>
+	let pembeli = 2;
+	const hargabuku = 5000;
+ 
+	let totalpendapatan = 0;
+	let diskonbesar = 0;
+	let diskonkecil = 0;
+ 
+	for (let m = 1; m <= pembeli; m++) {
+		console.log("Data pembeli ke-" + m);
+		
+	let nama = prompt ("Masukkan Nama Anda");
+	let banyakbuku = parseFloat(prompt("Jumlah buku yang dibeli"));
+ 	let total = banyakbuku * hargabuku;
+ 	let diskon = 0;
+ 
+  	if (banyakbuku <= 100) {
+ 	diskon = 0;
+ 
+ 	} else if (banyakbuku <= 200) {
+ 	let sisa = banyakbuku - 100;
+ 	diskon = sisa * hargabuku * 0.05;
+ 
+ 	} else {
+ 		let sisa = banyakbuku - 200;
+ 		let diskon100pertama = 100 * hargabuku * 0.07;
+ 		let diskon100kedua = 100 * hargabuku * 0.17;
+ 		let diskonsisa = sisa * hargabuku * 0.27;
+ 
+ 		diskon = diskon100pertama + diskon100kedua + diskonsisa;
+ 	}
+ 
+ 	let bayar = total - diskon;
+ 		
+ 	totalpendapatan += bayar;
+ 
+	if (diskon <= 5000) {
+ 	diskonkecil++;
+ 		} else {
+ 	diskonbesar++;
+ 	}
+ 	console.log("Nama : " + nama);
+ 	console.log("jumlah buku: " + banyakbuku);
+ 	console.log("total harga: " + total);
+ 	console.log("diskon: " + diskon);
+ 	console.log("total bayar: " + bayar);
+ 	}
+ 
+ 	let ratarata = totalpendapatan / pembeli;
+ 
+ 	console.log(" ========REKAPAN======== ");
+ 	console.log("total pendapatan: " + totalpendapatan);
+ 	console.log("rata-rata pendapatan per pembeli: " + ratarata);
+ 	console.log("pembeli diskon kecil: " + diskonkecil);
+ 	console.log("rembeli diskon besar: " + diskonbesar);
+ </script>
+ 
+ </body>
+ </html>
